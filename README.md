@@ -8,5 +8,4 @@ Preview locally with `python -m http.server 4173` in this folder.
 
 - Fonts: Gill Sans from the viewer's machine, falling back to Libertinus Sans (SIL OFL 1.1, `fonts/OFL.txt`).
 - Reconstructions use Pi3X (code BSD-3, weights CC BY-NC 4.0).
-- Layout after Matthew Tancik's NeRF project page.
 - The page carries `<meta name="robots" content="noindex">` while it is a draft.

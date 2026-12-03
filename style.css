@@ -1,4 +1,4 @@
-/* Layout and proportions follow Matthew Tancik's NeRF project page (matthewtancik.com/nerf): a 940 px column, a centred
+/* Layout: a 940 px column, a centred
    header, left-aligned light section headings, justified body text, alternating #f2f2f2 panels. Fonts: Gill Sans everywhere,
    from the viewer (macOS Gill Sans, Windows Office Gill Sans MT; not self-hosted: Monotype licence), else Libertinus Sans. */
 
@@ -111,3 +111,4 @@ b.fc { color: #DD8452; } b.w { color: var(--windowed); } b.c { color: var(--chor
   .node { flex-direction: column; }
   .node img, .node video { width: 100%; }
 }
+.card.gap { margin-top: 18px; }

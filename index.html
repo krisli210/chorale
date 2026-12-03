@@ -101,15 +101,15 @@
 <div class="section">
   <div class="container plain">
     <div class="figure teaser"><img src="img/teaser.png" alt="Teaser: four radar-camera nodes range to each other; the ranges correct the node topology and the scale of the 4D reconstruction."></div>
-    <p class="caption">Chorale leverages a network of wirelessly synchronized radar-camera nodes to achieve metric-accurate 4D reconstructions. (a)&nbsp;The nodes perform pairwise bistatic ranging to measure inter-node distances. (b)&nbsp;The ranges constrain the network topology and correct each node's pose, improving scale accuracy by 8&times;. (c)&nbsp;The corrected scale carries into the reconstructed depth, and windowed processing reconstructs long videos in linear time.</p>
+    <p class="caption">Chorale leverages a network of wirelessly synchronized radar-camera nodes to achieve metric-accurate 4D reconstructions. (a)&nbsp;The nodes perform pairwise bistatic ranging to measure inter-node distances. (b)&nbsp;The ranges constrain the network topology and correct each node's pose, improving scale accuracy by 8&times;. (c)&nbsp;The corrected scale carries into the reconstructed depth, allowing shortened windowed context leading to linear-time reconstruction in video length.</p>
   </div>
 </div>
 
 <div class="section">
   <div class="container panel">
-    <h2>Pipeline</h2>
-    <div class="figure"><div class="card"><img src="img/pipeline.png" alt="Reconstruction pipeline: windows of three frames per camera, gyroscope smoothing, bistatic radar ranging, metric depth unprojection."></div></div>
-    <p class="caption">To reconstruct a 3D video at frame <i>k</i>, Chorale passes a fixed window of three consecutive frames per camera to a feed-forward 3D reconstruction model. The model's visually estimated camera poses are combined with gyroscope measurements to smooth camera rotation over time. Bistatic radar ranging corrects the camera poses and sets the metric scale of the node topology. Depth maps of frame <i>k</i> are then rescaled to match the corrected poses and unprojected into a metric 3D reconstruction.</p>
+    <h2>System Overview</h2>
+    <div class="figure"><div class="card"><img src="img/system_overview.png" alt="Chorale system overview: the nodes synchronize over UWB and range to each other with reciprocal radar chirps; the reconstruction passes sliding windows of frames through a reconstruction model and corrects poses and scale with the ranges and gyroscope."></div></div>
+    <p class="caption">Chorale system overview. <i>Chorale nodes</i> (top): (a)&nbsp;UWB radios synchronize all nodes to nanosecond precision via double-sided two-way ranging (DS-TWR) and trigger the co-located cameras and mmWave radars; (b)&nbsp;each pair of radars exchanges reciprocal FMCW chirps to measure millimeter-precision per-frame inter-node ranges. <i>Chorale reconstruction</i> (bottom): (c)&nbsp;a sliding window of three consecutive frames per camera passes through a reconstruction model, which estimates initial camera poses and scale-ambiguous depth maps. The inter-node ranges and gyroscope measurements correct the camera poses and set the metric scale of each window. The depth maps are then rescaled and unprojected into a scale-accurate 3D reconstruction.</p>
   </div>
 </div>
 
@@ -123,31 +123,19 @@
 <div class="section">
   <div class="container panel">
     <h2>Quantitative Results</h2>
-    <p class="text">We evaluate Chorale with a four-node prototype on four indoor (I1&ndash;I4) and five outdoor (O1&ndash;O5) captures, with three feed-forward models: DA3 Nested and Pi3X, which predict metric scale, and VGGT-&Omega;, which does not. Each method is scored on a 20&nbsp;cm reference cube in the scene, which no reconstruction uses. <b class="fc">Full context</b> is one vision-only model call on the whole video, <b class="w">Windowed context</b> uses the same windows and gyroscope as Chorale but no radar, and <b class="c">Chorale</b> sets the scale of every window from the radar ranges.</p>
-
-    <div class="sub">Scale accuracy</div>
-    <p class="text">With the metric feed-forward models (DA3 Nested and Pi3X), Chorale lowers the mean scale error by 6.8&times; from full context inference with DA3 and 8.0&times; with Pi3X. Chorale also estimates 99.9% and 99.6% of frames within 5% of true metric scale, compared with 27.0% and 36.1% for full context.</p>
-    <div class="figure"><div class="card"><img src="img/scale_boxplots.png" alt="Box plots of absolute scale error per capture for Full context, Windowed context and Chorale, with DA3 Nested and Pi3X."></div></div>
-    <p class="caption">Absolute scale error across four indoor and five outdoor captures for both metric models.</p>
+    <p class="text">We evaluate Chorale with a four-node prototype on four indoor (I1&ndash;I4) and five outdoor (O1&ndash;O5) captures, with three reconstruction models: DA3 Nested and Pi3X, which output depth in meters, and VGGT-&Omega;, a non-metric model. Each method is scored on a 20&nbsp;cm reference cube in the scene, which no reconstruction uses. <b class="fc">Full context</b> is the reconstruction model on its own, with all frames from all cameras in a single inference call; <b class="c">Chorale</b> uses three-frame windows with the scale set by the radar ranges. Both are evaluated on the same 4.5&nbsp;s of each capture.</p>
+    <p class="text">Against Full context, Chorale lowers the mean scale error by 6.8&times; with DA3 Nested and 8.0&times; with Pi3X, and keeps 99.9% (DA3 Nested) and 99.6% (Pi3X) of frames within 5% of true metric scale, compared with 27.0% and 36.1% for Full context. With the non-metric VGGT-&Omega;, Chorale reaches the same accuracy (mean scale error 1.2%, 99.7% of frames within 5%).</p>
 
     <div class="pair">
         <div class="item">
-          <div class="card"><img src="img/scale_over_time.png" alt="Absolute scale error over time on I2, O4 and O5 for DA3 Nested and Pi3X."></div>
-          <p class="caption"><b>Scale over time.</b> Windowed context re-estimates the scale in every window, so the error varies across frames significantly: with Pi3X, it deviates between 1% and 14% on O4. Chorale stays below 3.7% across all three captures and both models.<br><span class="from">Absolute scale error over the 4.5&nbsp;s evaluation window of captures I2, O4 and O5, for DA3 Nested (top) and Pi3X (bottom).</span></p>
+          <div class="card"><img src="img/scale_boxplots.png" alt="Box plots of signed scale error per capture for Full context and Chorale with DA3 Nested, Pi3X and VGGT-Omega."></div>
+          <p class="caption"><b>Scale accuracy.</b> The metric models get the scale wrong in both directions: Pi3X under-scales eight of the nine captures by up to 25%, while DA3 Nested under-scales all indoor captures and mostly over-scales outdoors. Chorale sets the scale of each window from the inter-node ranges, indoors and outdoors.<br><span class="from">Signed scale error of Full context and Chorale across four indoor and five outdoor captures for (a)&nbsp;DA3 Nested, (b)&nbsp;Pi3X and (c)&nbsp;VGGT-&Omega;. The dashed line at zero marks true metric scale. VGGT-&Omega; is a non-metric model, so only Chorale is shown.</span></p>
         </div>
         <div class="item">
-          <div class="card"><img src="img/depth_cdf.png" alt="CDFs of absolute depth error, indoor and outdoor."></div>
-          <p class="caption"><b>Depth accuracy.</b> With Pi3X, Chorale reduces the mean depth error from 11.7% for full context and 11.5% for Windowed context to 2.1%, with 93.2% of frames within 5% of true depth.<br><span class="from">CDFs of absolute depth error across four indoor and five outdoor captures. Shading marks errors within 5%. VGGT-&Omega; is shown with Chorale only, as it has no metric scale without radar.</span></p>
-        </div>
-    </div>
-    <div class="pair">
-        <div class="item">
-          <div class="card"><img src="img/scale_omega.png" alt="Box plots of absolute scale error per capture for Chorale with VGGT-Omega."></div>
-          <p class="caption"><b>A model without metric scale.</b> For VGGT-&Omega;, which does not estimate metric scale, Chorale maintains similarly high accuracy, with a mean error of 1.19% and 99.7% of frames within 5% of true metric scale.<br><span class="from">Absolute scale error across four indoor and five outdoor captures with VGGT-&Omega;. Scale can only be measured with Chorale for VGGT-&Omega;.</span></p>
-        </div>
-        <div class="item">
-          <div class="card"><img src="img/runtime.png" alt="Runtime against input frames for full context and Chorale with VGGT-Omega, DA3 Nested and Pi3X."></div>
-          <p class="caption"><b>Runtime.</b> Across all three feed-forward models, the full-context baseline consistently runs out of memory (80&nbsp;GB) as sequence length grows. Chorale achieves linear runtime by processing captures in sliding windows.<br><span class="from">Runtime scaling, averaged over three captures. Both full context and Chorale output their estimated camera poses and depth maps for fair comparison. The vertical dotted lines mark where full-context ran out of memory for each model.</span></p>
+          <div class="card"><img src="img/depth_cdf.png" alt="CDFs of absolute depth error, indoor and outdoor, for Full context and Chorale."></div>
+          <p class="caption"><b>Depth accuracy.</b> The scale correction carries into the depth maps: with Pi3X, the mean depth error falls from 11.7% with Full context to 2.1% with Chorale, and VGGT-&Omega; with Chorale reaches 1.7%.<br><span class="from">CDFs of absolute depth error of Full context and Chorale across four indoor and five outdoor captures. Shading marks errors within 5%. VGGT-&Omega; is a non-metric model, so only Chorale is shown.</span></p>
+          <div class="card gap"><img src="img/runtime.png" alt="Runtime against input frames for Full context and Chorale with VGGT-Omega, DA3 Nested and Pi3X."></div>
+          <p class="caption"><b>Runtime.</b> With all three reconstruction models, Full context runs out of memory (80&nbsp;GB) as the sequence grows. Chorale processes captures in fixed-length sliding windows, so its runtime grows linearly.<br><span class="from">Runtime scaling, averaged over three captures. Panels show VGGT-&Omega;, DA3 Nested and Pi3X. Both Full context and Chorale output their estimated camera poses and depth maps for a fair comparison. The vertical dotted lines mark where Full context runs out of memory for each model.</span></p>
         </div>
     </div>
   </div>
@@ -155,7 +143,6 @@
 
 <div class="footer">
   Reconstructions on this page use <a href="https://github.com/yyfz233/Pi3">Pi3X</a> (model weights under CC&nbsp;BY-NC&nbsp;4.0).
-  Page layout adapted from the <a href="https://www.matthewtancik.com/nerf">NeRF project page</a> by Matthew Tancik.
 </div>
 
 <script src="compare.js"></script>
