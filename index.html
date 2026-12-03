@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">  <!-- draft: remove when the paper is out -->
+  <title>Chorale: Scale-Accurate Volumetric Video via Bistatic Radar Ranging</title>
+  <meta name="description" content="Chorale: a network of wirelessly synchronized, handheld radar-camera nodes for metric 4D reconstruction from sparse moving viewpoints.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Every number on this page is taken from the paper on Overleaf (read 2026-12-02): title, abstract and teaser caption
+     (main.tex), Table "scale-by-capture" (figures/evaluation/scale_table.tex, Pi3X columns), the Evaluation section and its
+     figure captions (sections/eval.tex). Figures are the PDFs the paper includes, checked by SHA-256. -->
+
+<div class="section">
+  <div class="container header">
+    <h1 class="title">Chorale</h1>
+    <h2 class="subtitle">Scale-Accurate Volumetric Video via Bistatic Radar Ranging in Mobile Camera Networks</h2>
+    <div class="authors">
+      <span>Kris Li<sup>*</sup></span>
+      <span>Yu-Cheng Hsiao<sup>*</sup></span>
+      <span>Sergio Lavao</span>
+      <span>Zongshen Wu</span>
+      <span>Ashutosh Sabharwal</span>
+    </div>
+    <div class="affiliation">Rice University</div>
+    <div class="equal"><sup>*</sup> Equal contribution</div>
+    <div class="links">
+      <a href="#" class="soon" title="Paper link to come">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#333" stroke-width="2.4" stroke-linejoin="round"><path d="M12 4h17l9 9v31H12z"/><path d="M29 4v9h9"/><path d="M18 22h14M18 28h14M18 34h9" stroke-linecap="round"/></svg>
+        Paper
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container plain">
+    <h2>Scale with and without radar</h2>
+    <div class="grid">
+      <div class="cell">
+        <div class="scene">I2 <span>&middot; indoor</span></div>
+        <div class="compare">
+          <video src="videos/I2_slider.mp4" poster="videos/I2_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+          <canvas width="960" height="540"></canvas>
+          <span class="tag left">Windowed context</span>
+          <span class="tag right">Chorale</span>
+        </div>
+        <div class="numbers"><span>Windowed context <b class="w">15.40%</b> error</span><span>Chorale <b class="c">0.90%</b> error</span></div>
+      </div>
+      <div class="cell">
+        <div class="scene">O2 <span>&middot; outdoor</span></div>
+        <div class="compare">
+          <video src="videos/O2_slider.mp4" poster="videos/O2_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+          <canvas width="960" height="540"></canvas>
+          <span class="tag left">Windowed context</span>
+          <span class="tag right">Chorale</span>
+        </div>
+        <div class="numbers"><span>Windowed context <b class="w">20.98%</b> error</span><span>Chorale <b class="c">1.12%</b> error</span></div>
+      </div>
+      <div class="cell">
+        <div class="scene">O3 <span>&middot; outdoor, carried box</span></div>
+        <div class="compare">
+          <video src="videos/O3_slider.mp4" poster="videos/O3_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+          <canvas width="960" height="540"></canvas>
+          <span class="tag left">Windowed context</span>
+          <span class="tag right">Chorale</span>
+        </div>
+        <div class="numbers"><span>Windowed context <b class="w">13.55%</b> error</span><span>Chorale <b class="c">1.06%</b> error</span></div>
+      </div>
+      <div class="cell">
+        <div class="scene">O4 <span>&middot; outdoor, carried box</span></div>
+        <div class="compare">
+          <video src="videos/O4_slider.mp4" poster="videos/O4_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+          <canvas width="960" height="540"></canvas>
+          <span class="tag left">Windowed context</span>
+          <span class="tag right">Chorale</span>
+        </div>
+        <div class="numbers"><span>Windowed context <b class="w">8.87%</b> error</span><span>Chorale <b class="c">1.31%</b> error</span></div>
+      </div>
+    </div>
+    <p class="note">Reconstructions with Pi3X. Scale error: the mean absolute error of the reconstructed scale for Windowed context and Chorale on the 4.5&nbsp;s evaluation window of the paper, measured on a reference cube of known size.</p>
+    <p class="text after">Feed-forward 3D reconstruction models estimate the size of a scene from the images alone. Their reconstructions come out at the wrong size, and the size changes from one window of frames to the next. Each video above shows two reconstructions of the same capture from the same windows and the same gyroscope: on the left Windowed context, which uses no radar, and on the right Chorale, where the bistatic radar ranges between the nodes set the scale of every window. The radar ranges are the only difference. Move the handle across the video to compare.</p>
+    <p class="text">Both reconstructions are shown as the pipeline produced them, from one fixed virtual camera, each with its own four cameras drawn in node colors. Neither is moved, turned or rescaled for display. On the Chorale side, green dashed lines join the nodes whose radar ranges were measured and accepted at that frame.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container panel">
+    <h2>Chorale Prototype Node</h2>
+    <div class="figure"><div class="card node">
+      <img src="img/node.png" alt="A Chorale node: camera, mmWave radar, UWB radio, IMU, Raspberry Pi with Wi-Fi 7, battery, on a handheld gimbal.">
+      <video src="videos/node_explosion.mp4" poster="videos/node_explosion_poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Exploded view of the node"></video>
+    </div></div>
+    <p class="caption">Chorale's handheld, battery-powered node mounts onto standard camera stabilizers. Its ultra-wideband (UWB) radio wirelessly synchronizes with nodes across the network to simultaneously trigger the mmWave radar and 1.58&nbsp;MP camera. A Raspberry Pi with a Wi-Fi&nbsp;7 module streams all sensor data to a central server.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container plain">
+    <div class="figure teaser"><img src="img/teaser.png" alt="Teaser: four radar-camera nodes range to each other; the ranges correct the node topology and the scale of the 4D reconstruction."></div>
+    <p class="caption">Chorale leverages a network of wirelessly synchronized radar-camera nodes to achieve metric-accurate 4D reconstructions. (a)&nbsp;The nodes perform pairwise bistatic ranging to measure inter-node distances. (b)&nbsp;The ranges constrain the network topology and correct each node's pose, improving scale accuracy by 8&times;. (c)&nbsp;The corrected scale carries into the reconstructed depth, and windowed processing reconstructs long videos in linear time.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container panel">
+    <h2>Pipeline</h2>
+    <div class="figure"><div class="card"><img src="img/pipeline.png" alt="Reconstruction pipeline: windows of three frames per camera, gyroscope smoothing, bistatic radar ranging, metric depth unprojection."></div></div>
+    <p class="caption">To reconstruct a 3D video at frame <i>k</i>, Chorale passes a fixed window of three consecutive frames per camera to a feed-forward 3D reconstruction model. The model's visually estimated camera poses are combined with gyroscope measurements to smooth camera rotation over time. Bistatic radar ranging corrects the camera poses and sets the metric scale of the node topology. Depth maps of frame <i>k</i> are then rescaled to match the corrected poses and unprojected into a metric 3D reconstruction.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container plain">
+    <h2>Abstract</h2>
+    <p class="text">Recent feed-forward 3D reconstruction models enable 3D geometry and camera pose estimation from multi-view RGB without requiring traditional optimization-based reconstruction. However, these models struggle to recover metric camera tracks, and the scale of their predictions varies between inference calls. As a result, reconstructions of a dynamic scene at different times cannot be composed into a consistent 4D reconstruction unless all frames are processed jointly, which relies on all-frame attention and scales the runtime quadratically in the number of input frames. We propose <b>Chorale</b>, a network of wirelessly synchronized, handheld radar-camera nodes for metric 4D reconstruction from sparse moving viewpoints. Each pair of nodes utilizes a reciprocal radar chirp exchange that cancels the timing and frequency offsets between independent radar hardware to achieve millimeter-precise inter-node ranges. The estimated bistatic ranges provide metric constraints to correct visually derived camera poses and rescale the 4D reconstruction. We evaluate Chorale with three feed-forward 3D reconstruction models in both indoor and outdoor scenarios and demonstrate that Chorale recovers scene scale with a median error of 1.1%, keeping 99.7% of frames within 5% of metric scale. By using radar ranging to stitch reconstructions across fixed-length image windows, Chorale removes the need for video-wide attention and achieves 4D reconstruction with linear runtime scaling in the number of input images.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container panel">
+    <h2>Quantitative Results</h2>
+    <p class="text">We evaluate Chorale with a four-node prototype on four indoor (I1&ndash;I4) and five outdoor (O1&ndash;O5) captures, with three feed-forward models: DA3 Nested and Pi3X, which predict metric scale, and VGGT-&Omega;, which does not. Each method is scored on a 20&nbsp;cm reference cube in the scene, which no reconstruction uses. <b class="fc">Full context</b> is one vision-only model call on the whole video, <b class="w">Windowed context</b> uses the same windows and gyroscope as Chorale but no radar, and <b class="c">Chorale</b> sets the scale of every window from the radar ranges.</p>
+
+    <div class="sub">Scale accuracy</div>
+    <p class="text">With the metric feed-forward models (DA3 Nested and Pi3X), Chorale lowers the mean scale error by 6.8&times; from full context inference with DA3 and 8.0&times; with Pi3X. Chorale also estimates 99.9% and 99.6% of frames within 5% of true metric scale, compared with 27.0% and 36.1% for full context.</p>
+    <div class="figure"><div class="card"><img src="img/scale_boxplots.png" alt="Box plots of absolute scale error per capture for Full context, Windowed context and Chorale, with DA3 Nested and Pi3X."></div></div>
+    <p class="caption">Absolute scale error across four indoor and five outdoor captures for both metric models.</p>
+
+    <div class="pair">
+        <div class="item">
+          <div class="card"><img src="img/scale_over_time.png" alt="Absolute scale error over time on I2, O4 and O5 for DA3 Nested and Pi3X."></div>
+          <p class="caption"><b>Scale over time.</b> Windowed context re-estimates the scale in every window, so the error varies across frames significantly: with Pi3X, it deviates between 1% and 14% on O4. Chorale stays below 3.7% across all three captures and both models.<br><span class="from">Absolute scale error over the 4.5&nbsp;s evaluation window of captures I2, O4 and O5, for DA3 Nested (top) and Pi3X (bottom).</span></p>
+        </div>
+        <div class="item">
+          <div class="card"><img src="img/depth_cdf.png" alt="CDFs of absolute depth error, indoor and outdoor."></div>
+          <p class="caption"><b>Depth accuracy.</b> With Pi3X, Chorale reduces the mean depth error from 11.7% for full context and 11.5% for Windowed context to 2.1%, with 93.2% of frames within 5% of true depth.<br><span class="from">CDFs of absolute depth error across four indoor and five outdoor captures. Shading marks errors within 5%. VGGT-&Omega; is shown with Chorale only, as it has no metric scale without radar.</span></p>
+        </div>
+    </div>
+    <div class="pair">
+        <div class="item">
+          <div class="card"><img src="img/scale_omega.png" alt="Box plots of absolute scale error per capture for Chorale with VGGT-Omega."></div>
+          <p class="caption"><b>A model without metric scale.</b> For VGGT-&Omega;, which does not estimate metric scale, Chorale maintains similarly high accuracy, with a mean error of 1.19% and 99.7% of frames within 5% of true metric scale.<br><span class="from">Absolute scale error across four indoor and five outdoor captures with VGGT-&Omega;. Scale can only be measured with Chorale for VGGT-&Omega;.</span></p>
+        </div>
+        <div class="item">
+          <div class="card"><img src="img/runtime.png" alt="Runtime against input frames for full context and Chorale with VGGT-Omega, DA3 Nested and Pi3X."></div>
+          <p class="caption"><b>Runtime.</b> Across all three feed-forward models, the full-context baseline consistently runs out of memory (80&nbsp;GB) as sequence length grows. Chorale achieves linear runtime by processing captures in sliding windows.<br><span class="from">Runtime scaling, averaged over three captures. Both full context and Chorale output their estimated camera poses and depth maps for fair comparison. The vertical dotted lines mark where full-context ran out of memory for each model.</span></p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Reconstructions on this page use <a href="https://github.com/yyfz233/Pi3">Pi3X</a> (model weights under CC&nbsp;BY-NC&nbsp;4.0).
+  Page layout adapted from the <a href="https://www.matthewtancik.com/nerf">NeRF project page</a> by Matthew Tancik.
+</div>
+
+<script src="compare.js"></script>
+</body>
+</html>
