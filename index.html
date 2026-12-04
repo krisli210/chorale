@@ -70,14 +70,14 @@
       <div class="cell">
         <div class="scene">Outdoor</div>
         <div class="compare">
-          <video src="videos/O2_nested_slider.mp4" poster="videos/O2_nested_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+          <video src="videos/O4_slider.mp4" poster="videos/O4_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Without radar<br><em>14% larger</em></span>
-          <span class="tag right">Chorale<br><em>1.2% error</em></span>
+          <span class="tag left">Without radar<br><em>9% smaller</em></span>
+          <span class="tag right">Chorale<br><em>1.3% error</em></span>
         </div>
       </div>
     </div>
-    <p class="note">Reconstructions with Pi3X, except the last, which shows the second capture with DA3 Nested. Errors are the mean scale error over the 4.5&nbsp;s evaluation window of the paper, measured on a reference cube of known size. Without radar, every frame is reconstructed too small with Pi3X and too large with DA3 Nested.</p>
+    <p class="note">Reconstructions with Pi3X. Errors are the mean scale error over the 4.5&nbsp;s evaluation window of the paper, measured on a reference cube of known size. Without radar, every frame of these captures is reconstructed too small.</p>
     <p class="text after">Existing 3D reconstruction models cannot estimate the true scale of a scene from images alone. Chorale uses a custom bistatic radar network to measure the distances between cameras to millimeter precision and sets the true scale of the reconstruction from them. In each video above, the reconstruction without radar (left) comes out at the wrong scale, while Chorale (right) keeps the true scale. Green dashed lines mark the radar ranges measured at each frame.</p>
   </div>
 </div>
