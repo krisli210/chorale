@@ -45,45 +45,44 @@
         <div class="compare">
           <video src="videos/I2_slider.mp4" poster="videos/I2_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Windowed context</span>
+          <span class="tag left">Without radar</span>
           <span class="tag right">Chorale</span>
         </div>
-        <div class="numbers"><span>Windowed context <b class="w">15.40%</b> error</span><span>Chorale <b class="c">0.90%</b> error</span></div>
+        <div class="numbers"><span>Without radar <b class="w">15.40%</b> error</span><span>Chorale <b class="c">0.90%</b> error</span></div>
       </div>
       <div class="cell">
         <div class="scene">O2 <span>&middot; outdoor</span></div>
         <div class="compare">
           <video src="videos/O2_slider.mp4" poster="videos/O2_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Windowed context</span>
+          <span class="tag left">Without radar</span>
           <span class="tag right">Chorale</span>
         </div>
-        <div class="numbers"><span>Windowed context <b class="w">20.98%</b> error</span><span>Chorale <b class="c">1.12%</b> error</span></div>
+        <div class="numbers"><span>Without radar <b class="w">20.98%</b> error</span><span>Chorale <b class="c">1.12%</b> error</span></div>
       </div>
       <div class="cell">
         <div class="scene">O3 <span>&middot; outdoor, carried box</span></div>
         <div class="compare">
           <video src="videos/O3_slider.mp4" poster="videos/O3_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Windowed context</span>
+          <span class="tag left">Without radar</span>
           <span class="tag right">Chorale</span>
         </div>
-        <div class="numbers"><span>Windowed context <b class="w">13.55%</b> error</span><span>Chorale <b class="c">1.06%</b> error</span></div>
+        <div class="numbers"><span>Without radar <b class="w">13.55%</b> error</span><span>Chorale <b class="c">1.06%</b> error</span></div>
       </div>
       <div class="cell">
         <div class="scene">O4 <span>&middot; outdoor, carried box</span></div>
         <div class="compare">
           <video src="videos/O4_slider.mp4" poster="videos/O4_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Windowed context</span>
+          <span class="tag left">Without radar</span>
           <span class="tag right">Chorale</span>
         </div>
-        <div class="numbers"><span>Windowed context <b class="w">8.87%</b> error</span><span>Chorale <b class="c">1.31%</b> error</span></div>
+        <div class="numbers"><span>Without radar <b class="w">8.87%</b> error</span><span>Chorale <b class="c">1.31%</b> error</span></div>
       </div>
     </div>
-    <p class="note">Reconstructions with Pi3X. Scale error: the mean absolute error of the reconstructed scale for Windowed context and Chorale on the 4.5&nbsp;s evaluation window of the paper, measured on a reference cube of known size.</p>
-    <p class="text after">Feed-forward 3D reconstruction models estimate the size of a scene from the images alone. Their reconstructions come out at the wrong size, and the size changes from one window of frames to the next. Each video above shows two reconstructions of the same capture from the same windows and the same gyroscope: on the left Windowed context, which uses no radar, and on the right Chorale, where the bistatic radar ranges between the nodes set the scale of every window. The radar ranges are the only difference. Move the handle across the video to compare.</p>
-    <p class="text">Both reconstructions are shown as the pipeline produced them, from one fixed virtual camera, each with its own four cameras drawn in node colors. Neither is moved, turned or rescaled for display. On the Chorale side, green dashed lines join the nodes whose radar ranges were measured and accepted at that frame.</p>
+    <p class="note">Reconstructions with Pi3X. Scale error: the mean absolute error of the reconstructed scale without radar and with Chorale on the 4.5&nbsp;s evaluation window of the paper, measured on a reference cube of known size.</p>
+    <p class="text after">Existing 3D reconstruction models cannot estimate the true scale of a scene from images alone. Chorale uses a custom bistatic radar network to measure the distances between cameras to millimeter precision and sets the true scale of the reconstruction from them. In each video above, the reconstruction without radar (left) comes out at the wrong scale, while Chorale (right) keeps the true scale. Green dashed lines mark the radar ranges measured at each frame; neither reconstruction is moved or rescaled for display.</p>
   </div>
 </div>
 

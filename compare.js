@@ -1,4 +1,4 @@
-// Before/after slider over one side-by-side video (left half: Windowed context, right half: Chorale). Both halves come
+// Before/after slider over one side-by-side video (left half: without radar, right half: Chorale). Both halves come
 // from the same decoded frame, so they can never drift apart. Mouse: the handle follows the pointer; touch: drag it.
 document.querySelectorAll(".compare").forEach((box) => {
   const video = box.querySelector("video"), canvas = box.querySelector("canvas"), ctx = canvas.getContext("2d");

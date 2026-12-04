@@ -15,7 +15,7 @@
   --heading: rgba(0, 0, 0, .56);
   --panel: #f2f2f2;
   --code: #e6e6e6;
-  --windowed: #4C72B0;      /* the paper's colour for Windowed context */
+  --windowed: #4C72B0;      /* the left (without radar) side of the sliders */
   --chorale: #55A868;       /* the paper's colour for Chorale */
   --sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Libertinus Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: var(--sans);                    /* every font on the page is Gill Sans (user, 2026-12-02) */
