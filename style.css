@@ -126,3 +126,8 @@ h2 { margin-top: 34px; }
 .authors { align-items: baseline; }
 .authors span { position: relative; }
 .authors sup { position: absolute; left: 100%; top: -1px; margin-left: 1px; line-height: 1; vertical-align: baseline; }
+/* the slider tags carry the error: the method on top, how far off its scale is below */
+.compare .tag em { display: block; font-style: normal; }
+.grid .compare .tag { padding: 3px 7px 2px; font-size: 13px; line-height: 17px; }
+.compare .tag.right { text-align: right; }
+.grid .cell .scene { margin-bottom: 6px; }
