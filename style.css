@@ -126,6 +126,7 @@ h2 { margin-top: 34px; }
 .authors { align-items: baseline; }
 .authors span { position: relative; }
 .authors sup { position: absolute; left: 100%; top: -1px; margin-left: 1px; line-height: 1; vertical-align: baseline; }
+.authors span:has(sup) { margin-right: 5.6px; }   /* the asterisk hangs outside its name: reserve its width so every gap between names is the same */
 /* the slider tags carry the error: the method on top, how far off its scale is below */
 .compare .tag em { font-style: normal; }
 .grid .compare .tag { top: 8px; padding: 6px 11px 5px; border-radius: 4px; font-size: 13px; line-height: 18px; }
