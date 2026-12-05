@@ -1,6 +1,6 @@
 /* Layout: a 940 px column, a centred
-   header, left-aligned light section headings, justified body text, alternating #f2f2f2 panels. Fonts: Gill Sans everywhere,
-   from the viewer (macOS Gill Sans, Windows Office Gill Sans MT; not self-hosted: Monotype licence), else Libertinus Sans. */
+   header, left-aligned light section headings, justified body text, alternating #f2f2f2 panels. Font: Libertinus Sans everywhere,
+   self-hosted (SIL OFL, fonts/OFL.txt), the font of the paper figures. */
 
 @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -17,8 +17,8 @@
   --code: #e6e6e6;
   --windowed: #4C72B0;      /* the left (without radar) side of the sliders */
   --chorale: #55A868;       /* the paper's colour for Chorale */
-  --sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Libertinus Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --serif: var(--sans);                    /* every font on the page is Gill Sans (user, 2026-12-02) */
+  --sans: "Libertinus Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: var(--sans);                    /* every font on the page is Libertinus Sans, as in the figures (user, 2026-12-04) */
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -116,7 +116,7 @@ b.fc { color: #DD8452; } b.w { color: var(--windowed); } b.c { color: var(--chor
 /* Section spacing: each container holds its heading margin (flow-root stops it collapsing out of the grey panel), and the
    gap above a heading's capitals equals the gap below the section's last baseline: 40 px each. */
 .container { display: flow-root; }
-h2 { margin-top: 34px; }
+h2 { margin-top: 33.5px; }   /* 40.5 px from the section edge to the cap height in Libertinus Sans, as below the last line */
 .panel, .plain { padding-bottom: 34px; }
 .section .container > :last-child { margin-bottom: 0; }
 .teaser { margin-top: 40px; }
@@ -126,7 +126,7 @@ h2 { margin-top: 34px; }
 .authors { align-items: baseline; }
 .authors span { position: relative; }
 .authors sup { position: absolute; left: 100%; top: -1px; margin-left: 1px; line-height: 1; vertical-align: baseline; }
-.authors span:has(sup) { margin-right: 5.6px; }   /* the asterisk hangs outside its name: reserve its width so every gap between names is the same */
+.authors span:has(sup) { margin-right: 5.8px; }   /* the asterisk hangs outside its name: reserve its width so every gap between names is the same */
 /* the slider tags carry the error: the method on top, how far off its scale is below */
 .compare .tag em { font-style: normal; }
 .grid .compare .tag { top: 8px; padding: 6px 11px 5px; border-radius: 4px; font-size: 13px; line-height: 18px; }
