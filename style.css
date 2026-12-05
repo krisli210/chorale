@@ -132,4 +132,6 @@ h2 { margin-top: 34px; }
 .grid .compare .tag { top: 8px; padding: 6px 11px 5px; border-radius: 4px; font-size: 13px; line-height: 18px; }
 .grid .compare .tag.left { left: 8px; } .grid .compare .tag.right { right: 8px; }
 .compare .tag.right { text-align: right; }
+.compare .tag.left { text-align: left; }   /* both lines of each tag sit flush with its outer edge */
+h2.center { text-align: center; margin-left: 0; padding: 0 16px; }
 .grid .cell .scene { margin-bottom: 6px; }

@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">  <!-- draft: remove when the paper is out -->
   <title>Chorale: Scale-Accurate Volumetric Video via Bistatic Radar Ranging</title>
   <meta name="description" content="Chorale: a network of wirelessly synchronized, handheld radar-camera nodes for metric 4D reconstruction from sparse moving viewpoints.">
-  <link rel="stylesheet" href="style.css?v=20261204b">
+  <link rel="stylesheet" href="style.css?v=20261204c">
 </head>
 <body>
 
@@ -39,15 +39,15 @@
 
 <div class="section">
   <div class="container plain">
-    <h2>Scale with and without radar</h2>
+    <h2 class="center">Radar enables scale-accurate reconstructions</h2>
     <div class="grid">
       <div class="cell">
         <div class="scene">Indoor 2</div>
         <div class="compare">
           <video src="videos/I2_slider.mp4" poster="videos/I2_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Without radar<br><em>15% smaller</em></span>
-          <span class="tag right">Chorale<br><em>0.9% error</em></span>
+          <span class="tag left">Without radar<br><em>(15% smaller)</em></span>
+          <span class="tag right">Chorale<br><em>(0.9% error)</em></span>
         </div>
       </div>
       <div class="cell">
@@ -55,8 +55,8 @@
         <div class="compare">
           <video src="videos/O2_slider.mp4" poster="videos/O2_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Without radar<br><em>21% smaller</em></span>
-          <span class="tag right">Chorale<br><em>1.1% error</em></span>
+          <span class="tag left">Without radar<br><em>(21% smaller)</em></span>
+          <span class="tag right">Chorale<br><em>(1.1% error)</em></span>
         </div>
       </div>
       <div class="cell">
@@ -64,8 +64,8 @@
         <div class="compare">
           <video src="videos/O3_slider.mp4" poster="videos/O3_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Without radar<br><em>14% smaller</em></span>
-          <span class="tag right">Chorale<br><em>1.1% error</em></span>
+          <span class="tag left">Without radar<br><em>(14% smaller)</em></span>
+          <span class="tag right">Chorale<br><em>(1.1% error)</em></span>
         </div>
       </div>
       <div class="cell">
@@ -73,8 +73,8 @@
         <div class="compare">
           <video src="videos/O4_slider.mp4" poster="videos/O4_slider_poster.jpg" muted loop playsinline autoplay preload="auto"></video>
           <canvas width="960" height="540"></canvas>
-          <span class="tag left">Without radar<br><em>9% smaller</em></span>
-          <span class="tag right">Chorale<br><em>1.3% error</em></span>
+          <span class="tag left">Without radar<br><em>(9% smaller)</em></span>
+          <span class="tag right">Chorale<br><em>(1.3% error)</em></span>
         </div>
       </div>
     </div>
@@ -112,7 +112,7 @@
 <div class="section">
   <div class="container plain">
     <h2>Abstract</h2>
-    <p class="text">Recent feed-forward 3D reconstruction models enable 3D geometry and camera pose estimation from multi-view RGB without requiring traditional optimization-based reconstruction. However, these models struggle to recover metric camera tracks, and the scale of their predictions varies between inference calls. As a result, reconstructions of a dynamic scene at different times cannot be composed into a consistent 4D reconstruction unless all frames are processed jointly, which relies on all-frame attention and scales the runtime quadratically in the number of input frames. We propose <b>Chorale</b>, a network of wirelessly synchronized, handheld radar-camera nodes for metric 4D reconstruction from sparse moving viewpoints. Each pair of nodes utilizes a reciprocal radar chirp exchange that cancels the timing and frequency offsets between independent radar hardware to achieve millimeter-precise inter-node ranges. The estimated bistatic ranges provide metric constraints to correct visually derived camera poses and rescale the 4D reconstruction. We evaluate Chorale with three feed-forward 3D reconstruction models in both indoor and outdoor scenarios and demonstrate that Chorale recovers scene scale with a median error of 1.1%, keeping 99.7% of frames within 5% of metric scale. By using radar ranging to stitch reconstructions across fixed-length image windows, Chorale removes the need for video-wide attention and achieves 4D reconstruction with linear runtime scaling in the number of input images.</p>
+    <p class="text">Volumetric video has become widely accessible due to recent advances in neural network-based depth models that reconstruct a scene from freely moving, uncalibrated cameras such as those on smartphones. However, images alone weakly constrain the scene scale, and these models are only reliable for the geometry of the scene up to an unknown scale factor. Applications that require measuring the true size of objects and motion in a captured scene require reconstructions to represent true physical units. To that end, we develop <b>Chorale</b>, a hardware-assisted approach that produces scale-accurate volumetric video in unconstrained multi-camera geometries by pairing each camera with a radar. Through bistatic ranging, the radars measure the distances between cameras, which serve as a physical scale reference for the reconstruction. Chorale provides (i)&nbsp;wireless synchronization of all cameras and radars through ultra-wideband radios, (ii)&nbsp;millimeter-precise inter-node ranging by implementing a networked reciprocal radar chirp protocol, and (iii)&nbsp;a causal reconstruction pipeline with constant GPU memory and linear runtime in the length of the video. We build four prototype nodes from off-the-shelf components and evaluate Chorale across three reconstruction models in both indoor and outdoor scenarios. Chorale achieves a mean scale error of 1.3%, up to 8&times; lower than state-of-the-art vision-only models, and 99.7% of frames are within 5% of metric scale.</p>
   </div>
 </div>
 
@@ -141,6 +141,6 @@
   Reconstructions on this page use <a href="https://github.com/yyfz233/Pi3">Pi3X</a> (model weights under CC&nbsp;BY-NC&nbsp;4.0).
 </div>
 
-<script src="compare.js?v=20261204b"></script>
+<script src="compare.js?v=20261204c"></script>
 </body>
 </html>
