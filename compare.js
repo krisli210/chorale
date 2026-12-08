@@ -4,10 +4,13 @@
 // With data-strip="<rows>" on .compare, the bottom <rows> of the video's left half hold the cameras side by side (square
 // tiles, node 0-3), baked into the same frames as the reconstruction so they stay in step. They are drawn below the
 // slider, apart by GAP, each over a bar in its node's colour (data-colors, the frustum colours of the reconstruction).
+//
+// With data-single on .compare the video holds one reconstruction alone (no left and right halves): it is drawn whole, with
+// no handle, over the same camera strip.
 const GAP = 8, BAR = 5;                                                       // in video pixels
 document.querySelectorAll(".compare").forEach((box) => {
   const video = box.querySelector("video"), canvas = box.querySelector("canvas"), ctx = canvas.getContext("2d");
-  const strip = +(box.dataset.strip || 0), colors = (box.dataset.colors || "").split(",").filter(Boolean);
+  const single = "single" in box.dataset, strip = +(box.dataset.strip || 0), colors = (box.dataset.colors || "").split(",").filter(Boolean);
   let bg = "#fff";
   for (let e = box.parentElement; e; e = e.parentElement) {                   // the gaps take the colour of the page behind
     const c = getComputedStyle(e).backgroundColor;
@@ -16,7 +19,7 @@ document.querySelectorAll(".compare").forEach((box) => {
   let split = 0.5, dragging = false;
 
   function layout() {                                                         // slider height; camera tile size and count
-    const w = video.videoWidth / 2, top = video.videoHeight - strip, n = strip ? Math.round(w / strip) : 0;
+    const w = video.videoWidth / (single ? 1 : 2), top = video.videoHeight - strip, n = strip ? Math.round(w / strip) : 0;
     const tile = n ? (w - (n - 1) * GAP) / n : 0;
     return { w, top, n, tile, h: n ? top + GAP + tile + BAR : top };
   }
@@ -31,14 +34,14 @@ document.querySelectorAll(".compare").forEach((box) => {
   function draw() {
     const L = size();
     if (!L) return;
-    const { w, top: h } = L, x = Math.round(split * w);
+    const { w, top: h } = L, x = single ? w : Math.round(split * w);
     if (x > 0) ctx.drawImage(video, 0, 0, x, h, 0, 0, x, h);                    // left of the handle: left half
     if (x < w) ctx.drawImage(video, w + x, 0, w - x, h, x, 0, w - x, h);        // right of the handle: right half
     const s = 0.6 * w / (canvas.getBoundingClientRect().width || w);           // the handle: about the same size on screen at any width
-    ctx.fillStyle = "#fff"; ctx.fillRect(x - 1.5 * s, 0, 3 * s, h);
-    ctx.beginPath(); ctx.arc(x, h / 2, 22 * s, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = "#fff"; if (!single) ctx.fillRect(x - 1.5 * s, 0, 3 * s, h);
+    ctx.beginPath(); if (!single) ctx.arc(x, h / 2, 22 * s, 0, 2 * Math.PI); ctx.fill();
     ctx.fillStyle = "#333";
-    for (const d of [-1, 1]) {
+    for (const d of single ? [] : [-1, 1]) {
       ctx.beginPath(); ctx.moveTo(x + d * 15 * s, h / 2); ctx.lineTo(x + d * 6 * s, h / 2 - 8 * s); ctx.lineTo(x + d * 6 * s, h / 2 + 8 * s); ctx.fill();
     }
     if (!L.n) return;
@@ -57,6 +60,7 @@ document.querySelectorAll(".compare").forEach((box) => {
   if (video.readyState >= 2) { draw(); loop(); }
 
   function move(e) {
+    if (single) return;
     const r = canvas.getBoundingClientRect();
     split = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     box.classList.add("used");

@@ -135,3 +135,10 @@ h2 { margin-top: 33.5px; }   /* 40.5 px from the section edge to the cap height 
 .compare .tag.left { text-align: left; }   /* both lines of each tag sit flush with its outer edge */
 h2.center { text-align: center; margin-left: 0; padding: 0 16px; }
 .grid .cell .scene { margin-bottom: 6px; }
+
+/* One reconstruction alone (no slider): default cursor, and its one tag in Chorale's colour */
+.compare[data-single] { cursor: default; }
+.compare[data-single] .tag.left { color: var(--chorale); }
+h2.center.more { margin-top: 44px; }
+.bibtex { margin: 0 25px; padding: 14px 16px; background: var(--code); border-radius: 4px; overflow-x: auto; text-align: left; font-size: 13px; line-height: 18px; }
+@media (max-width: 767px) { .bibtex { margin-left: 16px; margin-right: 16px; } }
