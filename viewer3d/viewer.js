@@ -56,14 +56,6 @@ export function project(pv, p, w, h) {
   return q < NEAR ? null : [(x / q + 1) / 2 * w, (1 - y / q) / 2 * h];
 }
 
-// how far the cameras' distances in a version are from the radar's, in words
-export function mismatch(scene, i) {
-  const r = scene.versions[i].radar, e = scene.links.map((l) => Math.hypot(...sub(r[l.a], r[l.b])) / l.L - 1);
-  const mean = 100 * e.reduce((s, x) => s + x, 0) / e.length, abs = 100 * e.reduce((s, x) => s + Math.abs(x), 0) / e.length;
-  return abs < 2 ? `In this frame, the camera distances match the radar's to ${abs.toFixed(1)}%.`
-    : `In this frame, the cameras are ${Math.abs(mean).toFixed(0)}% ${mean < 0 ? "closer together" : "further apart"} than the radar measured.`;
-}
-
 function program(gl, vs, fs) {
   const p = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -165,16 +157,18 @@ export async function start(box) {
 
   // controls
   const bar = el("div", "bar"), versions = el("div", "group"), which = el("div", "group"), zoom = el("div", "zoom"), note = el("div", "note");
+  const notes = JSON.parse(box.dataset.notes || "{}"); let words = [];   // per scene, the capture's scale error as the videos above label it: [without radar, Chorale] or [Chorale]
+  const tell = () => { note.textContent = words[Math.min(version, words.length - 1)] || ""; };
   const press = (group, b) => { for (const x of group.children) x.setAttribute("aria-pressed", x === b); };
   ["Without radar", "Chorale"].forEach((text, i) => {
     const b = el("button", i ? "c" : "w", text); b.type = "button"; versions.append(b);
-    b.addEventListener("click", () => { version = i; press(versions, b); note.textContent = mismatch(scene, i); animate(); });
+    b.addEventListener("click", () => { version = i; press(versions, b); tell(); animate(); });
   });
   async function show(key, b) {
     try { scene = await load(key); } catch (e) { note.textContent = "Could not load this scene."; console.error(e); return false; }
     versions.hidden = scene.single;                                      // a model with no size of its own without radar: Chorale only, no switch
     if (scene.single) { version = t = 1; press(versions, versions.lastChild); }
-    view = { ...scene.view }; press(which, b); note.textContent = mismatch(scene, version); resize(); draw(); return true;
+    view = { ...scene.view }; press(which, b); words = notes[key] || []; tell(); resize(); draw(); return true;
   }
   for (const [key, text] of names) { const b = el("button", "", text); b.type = "button"; which.append(b); b.addEventListener("click", () => show(key, b)); }
   for (const [text, f, name] of [["+", .8, "Zoom in"], ["−", 1.25, "Zoom out"]]) {
