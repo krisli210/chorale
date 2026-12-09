@@ -67,18 +67,6 @@
     </div>
     <p class="caption">Chorale leverages bistatic radar ranging (green lines) to measure the inter-camera distance to millimeter precision and accurately set the scale of the scene. Without radar, every frame of these captures is reconstructed too small. Reconstructions here are with Pi3X.</p>
 
-    <!-- 3D viewer (viewer3d/): fetches nothing but this small stylesheet and, once scrolled near, the poster, until the button is pressed -->
-    <link rel="stylesheet" href="viewer3d/viewer.css?v=20261209e">
-    <h2 class="center more">See the difference in 3D</h2>
-    <div class="viewer3d" data-scenes="O2:Outdoor,I2:Indoor,I2L:Indoor (VGGT-&Omega; + LoopMap)">
-      <button type="button" class="start"><img src="viewer3d/O2.jpg?v=20261209e" loading="lazy" width="960" height="540" alt="The outdoor capture reconstructed in 3D, with the four cameras, the radar ranges between them and the reference cube."><span>Explore in 3D <small>(1.3 MB)</small></span></button>
-    </div>
-    <script>
-      document.querySelector(".viewer3d .start").addEventListener("click", function () {
-        import("./viewer3d/viewer.js?v=20261209e").then((m) => m.start(this.parentElement)).catch(() => { this.querySelector("span").textContent = "Could not load the 3D viewer."; });
-      }, { once: true });
-    </script>
-    <p class="caption">One frame of each capture above, reconstructed with Pi3X. Three things in the picture have their true size and stay where they are: the grid on the ground has 1&nbsp;m squares, each green bar is as long as the distance the radar measured between two cameras, and the white outline is the reference cube (20&nbsp;cm). With Chorale the reconstruction fits them. Without radar the same reconstruction is smaller: the cameras sit inside the ends of the bars, and the cube inside its outline. Drag to turn, scroll to zoom.</p>
     <h2 class="center more">Chorale can set the scale for any reconstruction model</h2>
     <div class="grid">
       <div class="cell">
@@ -111,6 +99,19 @@
       </div>
     </div>
     <p class="caption">Even for models that do not output depths in metric units like VGGT-&Omega; or LoopMap, Chorale accurately estimates the scene scale from bistatic radar ranges (green lines). LoopMap was released after the paper was submitted; it is shown here to illustrate Chorale with a newer model.</p>
+
+    <!-- 3D viewer (viewer3d/): fetches nothing but this small stylesheet and, once scrolled near, the poster, until the button is pressed -->
+    <link rel="stylesheet" href="viewer3d/viewer.css?v=20261209f">
+    <h2 class="center more">Explore the reconstructions in 3D</h2>
+    <div class="viewer3d" data-scenes="O2:Outdoor,I2L:Indoor">
+      <button type="button" class="start"><img src="viewer3d/O2.jpg?v=20261209f" loading="lazy" width="960" height="540" alt="The outdoor capture reconstructed in 3D, with the four cameras, the radar ranges between them and the reference cube."><span>Explore in 3D <small>(1.3 MB)</small></span></button>
+    </div>
+    <script>
+      document.querySelector(".viewer3d .start").addEventListener("click", function () {
+        import("./viewer3d/viewer.js?v=20261209f").then((m) => m.start(this.parentElement)).catch(() => { this.querySelector("span").textContent = "Could not load the 3D viewer."; });
+      }, { once: true });
+    </script>
+    <p class="caption">One frame of an outdoor and an indoor capture, to turn and zoom. Three things in the picture have their true size: the grid on the ground has 1&nbsp;m squares, each green bar is as long as the distance the radar measured between two cameras, and the white outline is the reference cube (20&nbsp;cm). The outdoor capture is reconstructed with Pi3X: with Chorale it fits all three, and without radar the same reconstruction is smaller, so the cameras sit inside the ends of the bars and the cube inside its outline. The indoor capture is reconstructed with VGGT-&Omega; + LoopMap, which has no scale of its own, so it is shown with Chorale only. Drag to turn, scroll to zoom.</p>
   </div>
 </div>
 
