@@ -1,6 +1,6 @@
 // 3D viewer: one frozen frame of a capture, reconstructed without radar and with Chorale, against things of true size that stay
 // put: a grid of 1 m squares on the ground, each radar range as a bar of the length the radar measured (centred on the two
-// cameras it was measured between), and the reference cube's outline at 21.4 cm. Switching versions moves the points, not these.
+// cameras it was measured between), and the reference cube's outline at 20 cm. Switching versions moves the points, not these.
 //
 // Nothing here is fetched until the visitor presses the poster: index.html imports this module on that click. No library.
 //
@@ -138,7 +138,7 @@ export async function start(box) {
       if (r) { ctx.beginPath(); ctx.arc(r[0], r[1], 4, 0, 2 * Math.PI); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke(); }   // the radar a bar is measured from
     });
     const top = cube.filter(Boolean).sort((p, q) => p[1] - q[1])[0];
-    if (top) label(`cube, ${(100 * scene.cube_m).toFixed(1)} cm`, top[0], top[1] - 12, "#fff");
+    if (top) label(`cube, ${+(100 * scene.cube_m).toFixed(1)} cm`, top[0], top[1] - 12, "#fff");
   }
 
   function label(text, x, y, colour) {
