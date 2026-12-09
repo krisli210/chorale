@@ -17,16 +17,20 @@ document.querySelectorAll(".compare").forEach((box) => {
     if (c && c !== "transparent" && !c.endsWith(", 0)")) { bg = c; break; }
   }
   let split = 0.5, dragging = false;
+  const poster = new Image();                                                 // on the canvas until the video has a frame: videos load only when scrolled to
+  poster.onload = draw; poster.src = video.poster;
 
   function layout() {                                                         // slider height; camera tile size and count
-    const w = video.videoWidth / (single ? 1 : 2), top = video.videoHeight - strip, n = strip ? Math.round(w / strip) : 0;
+    const f = video.readyState >= 2 ? video : poster, fw = f.videoWidth || f.naturalWidth, fh = f.videoHeight || f.naturalHeight;
+    if (!fw) return null;
+    const w = fw / (single ? 1 : 2), top = fh - strip, n = strip ? Math.round(w / strip) : 0;
     const tile = n ? (w - (n - 1) * GAP) / n : 0;
-    return { w, top, n, tile, h: n ? top + GAP + tile + BAR : top };
+    return { f, w, top, n, tile, h: n ? top + GAP + tile + BAR : top };
   }
 
   function size() {
-    if (!video.videoWidth) return null;
     const L = layout();
+    if (!L) return null;
     if (canvas.width !== L.w || canvas.height !== Math.round(L.h)) { canvas.width = L.w; canvas.height = Math.round(L.h); }
     return L;
   }
@@ -34,9 +38,9 @@ document.querySelectorAll(".compare").forEach((box) => {
   function draw() {
     const L = size();
     if (!L) return;
-    const { w, top: h } = L, x = single ? w : Math.round(split * w);
-    if (x > 0) ctx.drawImage(video, 0, 0, x, h, 0, 0, x, h);                    // left of the handle: left half
-    if (x < w) ctx.drawImage(video, w + x, 0, w - x, h, x, 0, w - x, h);        // right of the handle: right half
+    const { f, w, top: h } = L, x = single ? w : Math.round(split * w);
+    if (x > 0) ctx.drawImage(f, 0, 0, x, h, 0, 0, x, h);                    // left of the handle: left half
+    if (x < w) ctx.drawImage(f, w + x, 0, w - x, h, x, 0, w - x, h);        // right of the handle: right half
     const s = 0.6 * w / (canvas.getBoundingClientRect().width || w);           // the handle: about the same size on screen at any width
     ctx.fillStyle = "#fff"; if (!single) ctx.fillRect(x - 1.5 * s, 0, 3 * s, h);
     ctx.beginPath(); if (!single) ctx.arc(x, h / 2, 22 * s, 0, 2 * Math.PI); ctx.fill();
@@ -48,7 +52,7 @@ document.querySelectorAll(".compare").forEach((box) => {
     ctx.fillStyle = bg; ctx.fillRect(0, h, w, canvas.height - h);
     for (let i = 0; i < L.n; i++) {                                           // the cameras, one tile each
       const x0 = i * (L.tile + GAP);
-      ctx.drawImage(video, i * strip, h, strip, strip, x0, h + GAP, L.tile, L.tile);
+      ctx.drawImage(f, i * strip, h, strip, strip, x0, h + GAP, L.tile, L.tile);
       if (colors[i]) { ctx.fillStyle = colors[i]; ctx.fillRect(x0, h + GAP + L.tile, L.tile, BAR); }
     }
   }
@@ -64,12 +68,17 @@ document.querySelectorAll(".compare").forEach((box) => {
     const r = canvas.getBoundingClientRect();
     split = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     box.classList.add("used");
-    if (video.paused) draw();
+    if (video.paused || video.readyState < 2) draw();
   }
   box.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || dragging) move(e); });
   box.addEventListener("pointerdown", (e) => { dragging = true; box.setPointerCapture(e.pointerId); move(e); });
   box.addEventListener("pointerup", () => { dragging = false; });
   box.addEventListener("pointercancel", () => { dragging = false; });
   box.addEventListener("dblclick", () => { video.paused ? video.play() : video.pause(); });   // double-click pauses
-  video.play().catch(() => {});
 });
+
+// Every video downloads and plays only while it is on screen (or within 300 px of it), so opening the page does not fetch them all.
+const seen = new IntersectionObserver((es) => es.forEach((e) => {
+  e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
+}), { rootMargin: "300px" });
+document.querySelectorAll("video").forEach((v) => seen.observe(v));
