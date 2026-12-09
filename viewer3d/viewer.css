@@ -10,6 +10,7 @@
 .viewer3d .over { pointer-events: none; }
 .viewer3d .bar { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
 .viewer3d .group { display: flex; pointer-events: auto; }
+.viewer3d .group[hidden] { visibility: hidden; }   /* keeps its place, so the scene buttons stay on the right */
 .viewer3d button { font: inherit; cursor: pointer; }
 .viewer3d .group button, .viewer3d .zoom button { padding: 5px 11px 4px; border: 0; background: rgba(255, 255, 255, .88); color: #666; font-size: 13px; font-weight: 700; line-height: 18px; }
 .viewer3d .group button:first-child { border-radius: 4px 0 0 4px; } .viewer3d .group button:last-child { border-radius: 0 4px 4px 0; }

@@ -172,6 +172,8 @@ export async function start(box) {
   });
   async function show(key, b) {
     try { scene = await load(key); } catch (e) { note.textContent = "Could not load this scene."; console.error(e); return false; }
+    versions.hidden = scene.single;                                      // a model with no size of its own without radar: Chorale only, no switch
+    if (scene.single) { version = t = 1; press(versions, versions.lastChild); }
     view = { ...scene.view }; press(which, b); note.textContent = mismatch(scene, version); resize(); draw(); return true;
   }
   for (const [key, text] of names) { const b = el("button", "", text); b.type = "button"; which.append(b); b.addEventListener("click", () => show(key, b)); }
