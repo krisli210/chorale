@@ -81,4 +81,4 @@ document.querySelectorAll(".compare").forEach((box) => {
 const seen = new IntersectionObserver((es) => es.forEach((e) => {
   e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
 }), { rootMargin: "300px" });
-document.querySelectorAll("video").forEach((v) => seen.observe(v));
+document.querySelectorAll("video:not([controls])").forEach((v) => seen.observe(v));   // a video with its own controls (the opening video) waits for its play button

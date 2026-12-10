@@ -112,6 +112,8 @@ b.fc { color: #DD8452; } b.w { color: var(--windowed); } b.c { color: var(--chor
   .node img, .node video { width: 100%; }
 }
 .card.gap { margin-top: 18px; }
+/* the opening video, directly under the header: no heading above it */
+.opening video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
 
 /* Section spacing: each container holds its heading margin (flow-root stops it collapsing out of the grey panel), and the
    gap above a heading's capitals equals the gap below the section's last baseline: 40 px each. */

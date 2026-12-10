@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://krisli210.github.io/chorale/img/card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=20261209b">
+  <link rel="stylesheet" href="style.css?v=20261211a">
 </head>
 <body>
 
@@ -41,6 +41,50 @@
         Paper
       </a>
     </div>
+  </div>
+</div>
+
+<!-- Opening video (2026-12-11): rendered by project_page/opening.py from Outdoor 2. Its numbers are computed as this page's
+     clip labels are: Pi3X without radar 21%, and Chorale with VGGT-Omega + LoopMap 1.3%, Pi3X 0.9% (Indoor 2),
+     VGGT-Omega + LoopMap 1.1% (Outdoor 4), DA3 Nested 2.1% (Indoor 4). -->
+<div class="section">
+  <div class="container plain">
+    <div class="figure opening">
+      <video src="videos/opening.mp4?v=4" poster="videos/opening_poster.jpg?v=1" muted loop playsinline controls preload="none" aria-label="Overview video: four handheld cameras film a scene, reconstruction models get its size wrong, and Chorale's radar distances set it to true scale."></video>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container plain">
+    <h2>Abstract</h2>
+    <p class="text">Volumetric video has become widely accessible due to recent advances in neural network-based depth models that reconstruct a scene from freely moving, uncalibrated cameras such as those on smartphones. However, images alone weakly constrain the scene scale, and these models are only reliable for the geometry of the scene up to an unknown scale factor. Applications that require measuring the true size of objects and motion in a captured scene require reconstructions to represent true physical units. To that end, we develop <b>Chorale</b>, a hardware-assisted approach that produces scale-accurate volumetric video in unconstrained multi-camera geometries by pairing each camera with a radar. Through bistatic ranging, the radars measure the distances between cameras, which serve as a physical scale reference for the reconstruction. Chorale provides (i)&nbsp;wireless synchronization of all cameras and radars through ultra-wideband radios, (ii)&nbsp;millimeter-precise inter-node ranging by implementing a networked reciprocal radar chirp protocol, and (iii)&nbsp;a causal reconstruction pipeline with constant GPU memory and linear runtime in the length of the video. We build four prototype nodes from off-the-shelf components and evaluate Chorale across three reconstruction models in both indoor and outdoor scenarios. Chorale achieves a mean scale error of 1.3%, up to 8&times; lower than state-of-the-art vision-only models, and 99.7% of frames are within 5% of metric scale.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container panel">
+    <h2>Chorale Prototype Node</h2>
+    <div class="figure"><div class="card node">
+      <img src="img/node.png" alt="A Chorale node: camera, mmWave radar, UWB radio, IMU, Raspberry Pi with Wi-Fi 7, battery, on a handheld gimbal.">
+      <video src="videos/node_explosion.mp4" poster="videos/node_explosion_poster.jpg" muted loop playsinline preload="none" aria-label="Exploded view of the node"></video>
+    </div></div>
+    <p class="caption">Chorale's handheld, battery-powered node mounts onto standard camera stabilizers. Its ultra-wideband (UWB) radio wirelessly synchronizes with nodes across the network to simultaneously trigger the mmWave radar and 1.58&nbsp;MP camera. A Raspberry Pi with a Wi-Fi&nbsp;7 module streams all sensor data to a central server.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container plain">
+    <div class="figure teaser"><img src="img/teaser.png" alt="Teaser: four radar-camera nodes range to each other; the ranges correct the node topology and the scale of the 4D reconstruction."></div>
+    <p class="caption">Chorale leverages a network of wirelessly synchronized radar-camera nodes to achieve metric-accurate 4D reconstructions. (a)&nbsp;The nodes perform pairwise bistatic ranging to measure inter-node distances. (b)&nbsp;The ranges constrain the network topology and correct each node's pose, improving scale accuracy by 8&times;. (c)&nbsp;The corrected scale carries into the reconstructed depth, allowing shortened windowed context leading to linear-time reconstruction in video length.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container panel">
+    <h2>System Overview</h2>
+    <div class="figure"><div class="card"><img src="img/system_overview.png" alt="Chorale system overview: the nodes synchronize over UWB and range to each other with reciprocal radar chirps; the reconstruction passes sliding windows of frames through a reconstruction model and corrects poses and scale with the ranges and gyroscope."></div></div>
+    <p class="caption">Chorale system overview. <i>Chorale nodes</i> (top): (a)&nbsp;UWB radios synchronize all nodes to nanosecond precision via double-sided two-way ranging (DS-TWR) and trigger the co-located cameras and mmWave radars; (b)&nbsp;each pair of radars exchanges reciprocal FMCW chirps to measure millimeter-precision per-frame inter-node ranges. <i>Chorale reconstruction</i> (bottom): (c)&nbsp;a sliding window of three consecutive frames per camera passes through a reconstruction model, which estimates initial camera poses and scale-ambiguous depth maps. The inter-node ranges and gyroscope measurements correct the camera poses and set the metric scale of each window. The depth maps are then rescaled and unprojected into a scale-accurate 3D reconstruction.</p>
   </div>
 </div>
 
@@ -117,39 +161,6 @@
 
 <div class="section">
   <div class="container panel">
-    <h2>Chorale Prototype Node</h2>
-    <div class="figure"><div class="card node">
-      <img src="img/node.png" alt="A Chorale node: camera, mmWave radar, UWB radio, IMU, Raspberry Pi with Wi-Fi 7, battery, on a handheld gimbal.">
-      <video src="videos/node_explosion.mp4" poster="videos/node_explosion_poster.jpg" muted loop playsinline preload="none" aria-label="Exploded view of the node"></video>
-    </div></div>
-    <p class="caption">Chorale's handheld, battery-powered node mounts onto standard camera stabilizers. Its ultra-wideband (UWB) radio wirelessly synchronizes with nodes across the network to simultaneously trigger the mmWave radar and 1.58&nbsp;MP camera. A Raspberry Pi with a Wi-Fi&nbsp;7 module streams all sensor data to a central server.</p>
-  </div>
-</div>
-
-<div class="section">
-  <div class="container plain">
-    <div class="figure teaser"><img src="img/teaser.png" alt="Teaser: four radar-camera nodes range to each other; the ranges correct the node topology and the scale of the 4D reconstruction."></div>
-    <p class="caption">Chorale leverages a network of wirelessly synchronized radar-camera nodes to achieve metric-accurate 4D reconstructions. (a)&nbsp;The nodes perform pairwise bistatic ranging to measure inter-node distances. (b)&nbsp;The ranges constrain the network topology and correct each node's pose, improving scale accuracy by 8&times;. (c)&nbsp;The corrected scale carries into the reconstructed depth, allowing shortened windowed context leading to linear-time reconstruction in video length.</p>
-  </div>
-</div>
-
-<div class="section">
-  <div class="container panel">
-    <h2>System Overview</h2>
-    <div class="figure"><div class="card"><img src="img/system_overview.png" alt="Chorale system overview: the nodes synchronize over UWB and range to each other with reciprocal radar chirps; the reconstruction passes sliding windows of frames through a reconstruction model and corrects poses and scale with the ranges and gyroscope."></div></div>
-    <p class="caption">Chorale system overview. <i>Chorale nodes</i> (top): (a)&nbsp;UWB radios synchronize all nodes to nanosecond precision via double-sided two-way ranging (DS-TWR) and trigger the co-located cameras and mmWave radars; (b)&nbsp;each pair of radars exchanges reciprocal FMCW chirps to measure millimeter-precision per-frame inter-node ranges. <i>Chorale reconstruction</i> (bottom): (c)&nbsp;a sliding window of three consecutive frames per camera passes through a reconstruction model, which estimates initial camera poses and scale-ambiguous depth maps. The inter-node ranges and gyroscope measurements correct the camera poses and set the metric scale of each window. The depth maps are then rescaled and unprojected into a scale-accurate 3D reconstruction.</p>
-  </div>
-</div>
-
-<div class="section">
-  <div class="container plain">
-    <h2>Abstract</h2>
-    <p class="text">Volumetric video has become widely accessible due to recent advances in neural network-based depth models that reconstruct a scene from freely moving, uncalibrated cameras such as those on smartphones. However, images alone weakly constrain the scene scale, and these models are only reliable for the geometry of the scene up to an unknown scale factor. Applications that require measuring the true size of objects and motion in a captured scene require reconstructions to represent true physical units. To that end, we develop <b>Chorale</b>, a hardware-assisted approach that produces scale-accurate volumetric video in unconstrained multi-camera geometries by pairing each camera with a radar. Through bistatic ranging, the radars measure the distances between cameras, which serve as a physical scale reference for the reconstruction. Chorale provides (i)&nbsp;wireless synchronization of all cameras and radars through ultra-wideband radios, (ii)&nbsp;millimeter-precise inter-node ranging by implementing a networked reciprocal radar chirp protocol, and (iii)&nbsp;a causal reconstruction pipeline with constant GPU memory and linear runtime in the length of the video. We build four prototype nodes from off-the-shelf components and evaluate Chorale across three reconstruction models in both indoor and outdoor scenarios. Chorale achieves a mean scale error of 1.3%, up to 8&times; lower than state-of-the-art vision-only models, and 99.7% of frames are within 5% of metric scale.</p>
-  </div>
-</div>
-
-<div class="section">
-  <div class="container panel">
     <h2>Quantitative Results</h2>
     <p class="text">We evaluate Chorale with a four-node prototype on four indoor (I1&ndash;I4) and five outdoor (O1&ndash;O5) captures, with three reconstruction models: DA3 Nested and Pi3X, which output depth in meters, and VGGT-&Omega;, a non-metric model. Errors are the mean scale error over the 4.5&nbsp;s evaluation window of the paper, measured on a reference cube of known size. Each method is scored on a 20&nbsp;cm reference cube in the scene, which no reconstruction uses. <b class="fc">Full context</b> is the reconstruction model on its own, with all frames from all cameras in a single inference call; <b class="c">Chorale</b> uses three-frame windows with the scale set by the radar ranges. Both are evaluated on the same 4.5&nbsp;s of each capture.</p>
     <p class="text">Against Full context, Chorale lowers the mean scale error by 6.8&times; with DA3 Nested and 8.0&times; with Pi3X, and keeps 99.9% (DA3 Nested) and 99.6% (Pi3X) of frames within 5% of true metric scale, compared with 27.0% and 36.1% for Full context. With the non-metric VGGT-&Omega;, Chorale reaches the same accuracy (mean scale error 1.2%, 99.7% of frames within 5%).</p>
@@ -214,6 +225,6 @@
   Reconstructions on this page use <a href="https://github.com/yyfz233/Pi3">Pi3X</a> (model weights under CC&nbsp;BY-NC&nbsp;4.0), and <a href="https://github.com/facebookresearch/vggt-omega">VGGT-&Omega;</a> and <a href="https://github.com/facebookresearch/loopmap">LoopMap</a> (FAIR Noncommercial Research License).
 </div>
 
-<script src="compare.js?v=20261209c"></script>
+<script src="compare.js?v=20261211a"></script>
 </body>
 </html>
